@@ -124,7 +124,7 @@ function CentralNameTitle({ progressRef, isMobile }) {
           {/* Large Centered "Aswin Raj M" Heading */}
           <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-[#F5F3FF] leading-none whitespace-nowrap drop-shadow-[0_0_40px_rgba(139,92,246,0.5)]">
             <span className="text-gradient block bg-clip-text text-transparent bg-gradient-to-r from-[#F5F3FF] via-[#A78BFA] to-[#8B5CF6]">
-              Aswin Raj M
+              Skills
             </span>
           </h1>
         </div>
