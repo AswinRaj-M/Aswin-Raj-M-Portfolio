@@ -1,6 +1,6 @@
 import Hero from '../sections/Hero/Hero';
 import About from '../sections/About/About';
-import Skills from '../sections/Skills/Skills';
+import Skills3DSection from '../components/skills/Skills3DSection';
 import Projects from '../sections/Projects/Projects';
 import Experience from '../sections/Experience/Experience';
 import Services from '../sections/Services/Services';
@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <Hero />
       <About />
-      <Skills />
+      <Skills3DSection />
       <Projects />
       <Experience />
       <Services />
