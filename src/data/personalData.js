@@ -21,8 +21,9 @@ export const personalData = {
   },
   techBadges: ["React", "Node.js", "MongoDB", "JavaScript", "Express"],
   socials: {
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
-    email: "mailto:contact@aswinrajm.dev"
+    github: "https://github.com/AswinRaj-M",
+    linkedin: "https://www.linkedin.com/in/aswin-raj-m-894068323/",
+    instagram: "https://www.instagram.com/laaaluhhh",
+    email: "mailto:aswinlalu645@gmail.com"
   }
 };

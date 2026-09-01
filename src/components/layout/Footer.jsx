@@ -1,5 +1,6 @@
+import React from 'react';
 import { Mail } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../common/Icons';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from '../common/Icons';
 import { personalData } from '../../data/personalData';
 
 export default function Footer() {
@@ -16,12 +17,12 @@ export default function Footer() {
         </div>
 
         {/* Social Icons */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <a
             href={personalData.socials.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 rounded-xl bg-[#10101A] border border-[#252535] text-[#9CA3AF] hover:text-[#F5F3FF] hover:border-[#8B5CF6]/50 transition-all"
+            className="p-2.5 rounded-xl bg-[#10101A] border border-[#252535] text-[#9CA3AF] hover:text-[#F5F3FF] hover:border-[#8B5CF6]/50 hover:bg-[#8B5CF6]/10 transition-all"
             aria-label="GitHub Profile"
           >
             <GithubIcon size={18} />
@@ -30,14 +31,23 @@ export default function Footer() {
             href={personalData.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 rounded-xl bg-[#10101A] border border-[#252535] text-[#9CA3AF] hover:text-[#F5F3FF] hover:border-[#8B5CF6]/50 transition-all"
+            className="p-2.5 rounded-xl bg-[#10101A] border border-[#252535] text-[#9CA3AF] hover:text-[#F5F3FF] hover:border-[#8B5CF6]/50 hover:bg-[#8B5CF6]/10 transition-all"
             aria-label="LinkedIn Profile"
           >
             <LinkedinIcon size={18} />
           </a>
           <a
+            href={personalData.socials.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2.5 rounded-xl bg-[#10101A] border border-[#252535] text-[#9CA3AF] hover:text-[#F5F3FF] hover:border-[#8B5CF6]/50 hover:bg-[#8B5CF6]/10 transition-all"
+            aria-label="Instagram Profile"
+          >
+            <InstagramIcon size={18} />
+          </a>
+          <a
             href={personalData.socials.email}
-            className="p-2.5 rounded-xl bg-[#10101A] border border-[#252535] text-[#9CA3AF] hover:text-[#F5F3FF] hover:border-[#8B5CF6]/50 transition-all"
+            className="p-2.5 rounded-xl bg-[#10101A] border border-[#252535] text-[#9CA3AF] hover:text-[#F5F3FF] hover:border-[#8B5CF6]/50 hover:bg-[#8B5CF6]/10 transition-all"
             aria-label="Send Email"
           >
             <Mail size={18} />
