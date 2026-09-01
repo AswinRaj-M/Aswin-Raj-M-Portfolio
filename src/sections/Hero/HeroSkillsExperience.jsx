@@ -14,8 +14,7 @@ export default function HeroSkillsExperience() {
   const skills3DProgressRef = useRef(0);
   
   const heroContentRef = useRef(null);
-  const skillsSceneContainerRef = useRef(null);
-  const projectsContainerRef = useRef(null);
+  const mainHorizontalTrackRef = useRef(null);
   const projectsTrackRef = useRef(null);
   const progressBarRef = useRef(null);
   const projectsHeaderRef = useRef(null);
@@ -67,41 +66,32 @@ export default function HeroSkillsExperience() {
         heroContentRef.current.style.pointerEvents = heroOpacity > 0.2 ? 'auto' : 'none';
       }
 
-      // Phase 2: 3D Skills Constellation Emergence (0.12 -> 0.40)
+      // Phase 2: 3D Skills Constellation Emergence (0.10 -> 0.38)
       const skillsProgress = Math.max(0, Math.min(1, (rawProgress - 0.10) / 0.28));
       skills3DProgressRef.current = skillsProgress;
 
-      // Phase 3: Slide Skills Scene LEFT off-screen while Projects Enter from RIGHT (0.40 -> 0.65)
-      const transitionProgress = Math.max(0, Math.min(1, (rawProgress - 0.38) / 0.25));
+      // Phase 3: Slide Main Track LEFT so Skills go LEFT and Projects enter from RIGHT (0.38 -> 0.62)
+      const slideProgress = Math.max(0, Math.min(1, (rawProgress - 0.38) / 0.24));
 
-      // 3D Skills Scene slides LEFT off-screen
-      if (skillsSceneContainerRef.current) {
-        const skillsX = -transitionProgress * 100;
-        const skillsOpacity = Math.max(0, 1 - transitionProgress * 1.2);
-        skillsSceneContainerRef.current.style.transform = `translateX(${skillsX}vw)`;
-        skillsSceneContainerRef.current.style.opacity = skillsOpacity;
+      if (mainHorizontalTrackRef.current) {
+        mainHorizontalTrackRef.current.style.transform = `translateX(${-slideProgress * 100}vw)`;
       }
 
-      // Phase 4: Horizontal Project Track Translation (0.60 -> 1.00)
-      const trackProgress = Math.max(0, Math.min(1, (rawProgress - 0.60) / 0.40));
+      // Phase 4: Translate Project Cards Track Horizontally (0.62 -> 1.00)
+      const trackProgress = Math.max(0, Math.min(1, (rawProgress - 0.62) / 0.38));
 
-      if (projectsContainerRef.current && projectsTrackRef.current) {
-        // Container enters from right (100vw -> 0vw) during transition phase
-        const containerX = (1 - transitionProgress) * 100;
-        
+      if (projectsTrackRef.current) {
         const trackWidth = projectsTrackRef.current.scrollWidth;
         const viewportWidth = window.innerWidth;
         const maxTrackScroll = Math.max(0, trackWidth - viewportWidth + (isMobile ? 40 : 120));
         const trackX = trackProgress * maxTrackScroll;
 
-        projectsContainerRef.current.style.transform = `translateX(${containerX}vw)`;
         projectsTrackRef.current.style.transform = `translateX(${-trackX}px)`;
-        projectsContainerRef.current.style.opacity = Math.min(1, transitionProgress * 2.0);
       }
 
-      // Fade in fixed Projects header
+      // Fade in fixed Projects header during slide transition
       if (projectsHeaderRef.current) {
-        projectsHeaderRef.current.style.opacity = Math.min(1, transitionProgress * 2.0);
+        projectsHeaderRef.current.style.opacity = Math.min(1, slideProgress * 2.0);
       }
 
       // Update bottom progress bar width
@@ -192,18 +182,55 @@ export default function HeroSkillsExperience() {
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[850px] h-[400px] sm:h-[550px] bg-[#8B5CF6]/15 rounded-full blur-[150px] pointer-events-none animate-pulse-glow" />
         <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-[#61DAFB]/10 rounded-full blur-[140px] pointer-events-none" />
 
-        {/* 3D R3F Canvas Experience (Slides left as Projects slide right) */}
+        {/* Main 200vw Horizontal Track containing Skills (0-100vw) & Projects (100-200vw) */}
         <div
-          ref={skillsSceneContainerRef}
-          className="absolute inset-0 z-0 transition-transform duration-75 ease-out"
+          ref={mainHorizontalTrackRef}
+          className="absolute inset-0 z-0 flex w-[200vw] h-full"
+          style={{ transform: 'translateX(0vw)' }}
         >
-          <SkillsScene progressRef={skills3DProgressRef} isMobile={isMobile} />
+          {/* Left 100vw Pane: 3D Skills Scene */}
+          <div className="relative w-[100vw] h-full shrink-0">
+            <SkillsScene progressRef={skills3DProgressRef} isMobile={isMobile} />
+          </div>
+
+          {/* Right 100vw Pane: Projects Section & Cards Track */}
+          <div className="relative w-[100vw] h-full shrink-0 flex flex-col justify-between py-8 sm:py-12 pointer-events-auto">
+            {/* Projects Header Overlay */}
+            <div
+              ref={projectsHeaderRef}
+              className="relative z-20 max-w-6xl mx-auto w-full text-center px-4 shrink-0 transition-opacity duration-150"
+              style={{ opacity: 0 }}
+            >
+              <span className="px-3.5 py-1.5 rounded-full bg-[#10101A]/90 border border-[#8B5CF6]/40 text-xs font-bold text-[#A78BFA] uppercase tracking-wider backdrop-blur-md shadow-md inline-block mb-2">
+                FEATURED WORK
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-black text-[#F5F3FF] tracking-tight">
+                My Projects
+              </h2>
+              <p className="text-sm sm:text-base text-[#9CA3AF] mt-2 max-w-xl mx-auto">
+                Scroll horizontally to explore my featured full-stack applications & details.
+              </p>
+            </div>
+
+            {/* Horizontal Projects Track */}
+            <div className="relative z-10 w-full my-auto overflow-hidden">
+              <div
+                ref={projectsTrackRef}
+                className="flex items-center gap-6 sm:gap-10 px-6 sm:px-16 w-max"
+                style={{ transform: 'translateX(0px)' }}
+              >
+                {projectsData.map((project, index) => (
+                  <ProjectCard key={project.id} project={project} index={index} />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Initial Hero HTML Overlay (Fades out as scroll starts) */}
         <div
           ref={heroContentRef}
-          className="relative z-10 max-w-4xl mx-auto w-full my-auto flex flex-col items-center text-center px-4 pt-28 pb-12 transition-all duration-100"
+          className="relative z-10 max-w-4xl mx-auto w-full my-auto flex flex-col items-center text-center px-4 pt-28 pb-12 transition-all duration-100 pointer-events-none"
         >
           {/* Status Badge */}
           <motion.div
@@ -303,43 +330,6 @@ export default function HeroSkillsExperience() {
               Contact Me
             </Button>
           </motion.div>
-        </div>
-
-        {/* Seamless Rightward Projects Horizontal Container */}
-        <div
-          ref={projectsContainerRef}
-          className="absolute inset-0 z-10 flex flex-col justify-between py-8 sm:py-12 pointer-events-auto transition-transform duration-75 ease-out"
-          style={{ transform: 'translateX(100vw)', opacity: 0 }}
-        >
-          {/* Projects Header Overlay */}
-          <div
-            ref={projectsHeaderRef}
-            className="relative z-20 max-w-6xl mx-auto w-full text-center px-4 shrink-0 transition-opacity duration-200"
-            style={{ opacity: 0 }}
-          >
-            <span className="px-3.5 py-1.5 rounded-full bg-[#10101A]/90 border border-[#8B5CF6]/40 text-xs font-bold text-[#A78BFA] uppercase tracking-wider backdrop-blur-md shadow-md inline-block mb-2">
-              FEATURED WORK
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#F5F3FF] tracking-tight">
-              My Projects
-            </h2>
-            <p className="text-sm sm:text-base text-[#9CA3AF] mt-2 max-w-xl mx-auto">
-              Scroll horizontally to explore my featured full-stack applications & details.
-            </p>
-          </div>
-
-          {/* Horizontal Projects Track */}
-          <div className="relative z-10 w-full my-auto overflow-hidden">
-            <div
-              ref={projectsTrackRef}
-              className="flex items-center gap-6 sm:gap-10 px-6 sm:px-16 w-max transition-transform duration-75 ease-out"
-              style={{ transform: 'translateX(0px)' }}
-            >
-              {projectsData.map((project, index) => (
-                <ProjectCard key={project.id} project={project} index={index} />
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* Bottom Scroll Indicator & Progress Bar */}
