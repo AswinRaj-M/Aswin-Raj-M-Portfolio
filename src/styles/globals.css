@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-dark: #08080D;
+    --bg-secondary: #10101A;
+    --bg-card: #12121B;
+    --primary-violet: #8B5CF6;
+    --bright-violet: #A78BFA;
+    --light-text: #F5F3FF;
+    --muted-text: #9CA3AF;
+    --border-dark: #252535;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-dark);
+    color: var(--light-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  body {
+    background-color: #08080D;
+    color: #F5F3FF;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Utilities & Animations */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(37, 37, 53, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 37, 53, 0.25) 1px, transparent 1px);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+.box-glow {
+  box-shadow: 0 0 30px -5px rgba(139, 92, 246, 0.15);
+}
+
+.box-glow-lg {
+  box-shadow: 0 0 50px -10px rgba(139, 92, 246, 0.3);
+}
+
+.glass-card {
+  background: rgba(18, 18, 27, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid #252535;
+}
+
+.glass-card:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08080D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252535;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B5CF6;
+}
