@@ -5,7 +5,7 @@ import { GithubIcon } from '../../components/common/Icons';
 export default function ProjectCard({ project, index = 0 }) {
   return (
     <div
-      className="group relative w-[88vw] sm:w-[500px] md:w-[580px] shrink-0 bg-[#12121B]/95 rounded-3xl border border-[#252535] hover:border-[#8B5CF6]/60 transition-all duration-300 overflow-hidden shadow-[0_15px_35px_rgba(0,0,0,0.5)] hover:shadow-[0_0_40px_rgba(139,92,246,0.25)] flex flex-col justify-between select-none"
+      className="group relative w-[85vw] sm:w-[520px] md:w-[580px] shrink-0 bg-[#12121B]/95 rounded-3xl border border-[#252535] hover:border-[#8B5CF6]/70 transition-all duration-300 overflow-hidden shadow-[0_20px_45px_rgba(0,0,0,0.6)] hover:shadow-[0_0_45px_rgba(139,92,246,0.3)] flex flex-col justify-between select-none"
     >
       {/* Project Image Preview Container */}
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#08080D]">
@@ -15,11 +15,13 @@ export default function ProjectCard({ project, index = 0 }) {
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#12121B] via-transparent to-transparent opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#12121B] via-[#12121B]/40 to-transparent" />
         
-        {/* Project Number Indicator */}
-        <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#08080D]/80 border border-[#252535] text-xs font-bold text-[#A78BFA] backdrop-blur-md">
-          PROJECT 0{index + 1}
+        {/* Project Number & Category Badge */}
+        <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#08080D]/90 border border-[#8B5CF6]/40 text-xs font-bold text-[#A78BFA] backdrop-blur-md shadow-md">
+          <span>0{index + 1}</span>
+          <span className="text-[#252535]">|</span>
+          <span className="uppercase text-[10px] tracking-wider">{project.category}</span>
         </div>
       </div>
 
@@ -27,7 +29,7 @@ export default function ProjectCard({ project, index = 0 }) {
       <div className="p-6 sm:p-7 flex flex-col flex-grow justify-between">
         <div>
           {/* Header & Live Icon */}
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex items-start justify-between mb-3">
             <h3 className="text-xl sm:text-2xl font-extrabold text-[#F5F3FF] group-hover:text-[#A78BFA] transition-colors leading-tight">
               {project.title}
             </h3>
@@ -47,20 +49,15 @@ export default function ProjectCard({ project, index = 0 }) {
             {project.description}
           </p>
 
-          {/* Main Features List */}
-          {project.mainFeatures && project.mainFeatures.length > 0 && (
-            <div className="mb-5 p-3.5 rounded-2xl bg-[#08080D]/80 border border-[#252535]/80">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#A78BFA] block mb-2">
-                Key Features
-              </span>
-              <ul className="grid grid-cols-1 gap-1.5">
-                {project.mainFeatures.map((feature, fIdx) => (
-                  <li key={fIdx} className="flex items-center gap-2 text-xs text-[#F5F3FF]/90">
-                    <CheckCircle2 size={13} className="text-[#8B5CF6] shrink-0" />
-                    <span className="truncate">{feature}</span>
-                  </li>
-                ))}
-              </ul>
+          {/* Feature Highlights Bullet Points */}
+          {project.highlights && (
+            <div className="space-y-1.5 mb-6">
+              {project.highlights.map((highlight, hIdx) => (
+                <div key={hIdx} className="flex items-center gap-2 text-xs text-[#F5F3FF]/90 font-medium">
+                  <CheckCircle2 size={13} className="text-[#8B5CF6] shrink-0" />
+                  <span>{highlight}</span>
+                </div>
+              ))}
             </div>
           )}
         </div>
