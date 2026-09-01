@@ -1,14 +1,14 @@
 import React from 'react';
-import { ExternalLink, ArrowUpRight } from 'lucide-react';
+import { ExternalLink, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { GithubIcon } from '../../components/common/Icons';
 
 export default function ProjectCard({ project, index = 0 }) {
   return (
     <div
-      className="group relative w-[85vw] sm:w-[480px] md:w-[540px] shrink-0 bg-[#12121B]/95 rounded-3xl border border-[#252535] hover:border-[#8B5CF6]/60 transition-all duration-300 overflow-hidden shadow-[0_15px_35px_rgba(0,0,0,0.5)] hover:shadow-[0_0_40px_rgba(139,92,246,0.25)] flex flex-col justify-between select-none"
+      className="group relative w-[88vw] sm:w-[500px] md:w-[580px] shrink-0 bg-[#12121B]/95 rounded-3xl border border-[#252535] hover:border-[#8B5CF6]/60 transition-all duration-300 overflow-hidden shadow-[0_15px_35px_rgba(0,0,0,0.5)] hover:shadow-[0_0_40px_rgba(139,92,246,0.25)] flex flex-col justify-between select-none"
     >
       {/* Project Image Preview Container */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#08080D]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#08080D]">
         <img
           src={project.image}
           alt={project.title}
@@ -19,7 +19,7 @@ export default function ProjectCard({ project, index = 0 }) {
         
         {/* Project Number Indicator */}
         <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#08080D]/80 border border-[#252535] text-xs font-bold text-[#A78BFA] backdrop-blur-md">
-          0{index + 1}
+          PROJECT 0{index + 1}
         </div>
       </div>
 
@@ -43,9 +43,26 @@ export default function ProjectCard({ project, index = 0 }) {
           </div>
 
           {/* Description */}
-          <p className="text-[#9CA3AF] text-xs sm:text-sm leading-relaxed mb-6 line-clamp-3">
+          <p className="text-[#9CA3AF] text-xs sm:text-sm leading-relaxed mb-5">
             {project.description}
           </p>
+
+          {/* Main Features List */}
+          {project.mainFeatures && project.mainFeatures.length > 0 && (
+            <div className="mb-5 p-3.5 rounded-2xl bg-[#08080D]/80 border border-[#252535]/80">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#A78BFA] block mb-2">
+                Key Features
+              </span>
+              <ul className="grid grid-cols-1 gap-1.5">
+                {project.mainFeatures.map((feature, fIdx) => (
+                  <li key={fIdx} className="flex items-center gap-2 text-xs text-[#F5F3FF]/90">
+                    <CheckCircle2 size={13} className="text-[#8B5CF6] shrink-0" />
+                    <span className="truncate">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         <div>
