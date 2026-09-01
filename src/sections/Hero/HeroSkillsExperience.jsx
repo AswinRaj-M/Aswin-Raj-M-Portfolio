@@ -59,45 +59,49 @@ export default function HeroSkillsExperience() {
 
       const rawProgress = Math.max(0, Math.min(1, -rect.top / totalScrollableDistance));
 
-      // Phase 1: Hero Text Fade Out (0.00 -> 0.18)
+      // Phase 1: Hero Text Fade Out (0.00 -> 0.15)
       if (heroContentRef.current) {
-        const heroOpacity = Math.max(0, 1 - rawProgress * 5.5);
+        const heroOpacity = Math.max(0, 1 - rawProgress * 6.6);
         heroContentRef.current.style.opacity = heroOpacity;
         heroContentRef.current.style.transform = `scale(${1 - rawProgress * 0.15}) translateY(${-rawProgress * 60}px)`;
         heroContentRef.current.style.pointerEvents = heroOpacity > 0.2 ? 'auto' : 'none';
       }
 
-      // Phase 2: 3D Skills Constellation Emergence (0.15 -> 0.45)
-      const skillsProgress = Math.max(0, Math.min(1, (rawProgress - 0.12) / 0.30));
+      // Phase 2: 3D Skills Constellation Emergence (0.12 -> 0.40)
+      const skillsProgress = Math.max(0, Math.min(1, (rawProgress - 0.10) / 0.28));
       skills3DProgressRef.current = skillsProgress;
 
-      // Phase 3: Seamless Horizontal Rightward Transition into Projects (0.42 -> 1.00)
-      const projectsProgress = Math.max(0, Math.min(1, (rawProgress - 0.42) / 0.58));
+      // Phase 3: Slide Skills Scene LEFT off-screen while Projects Enter from RIGHT (0.40 -> 0.65)
+      const transitionProgress = Math.max(0, Math.min(1, (rawProgress - 0.38) / 0.25));
 
-      // Slide 3D Skills Scene to Left as Projects enter from Right
+      // 3D Skills Scene slides LEFT off-screen
       if (skillsSceneContainerRef.current) {
-        skillsSceneContainerRef.current.style.transform = `translateX(${-projectsProgress * 100}vw)`;
-        skillsSceneContainerRef.current.style.opacity = Math.max(0, 1 - projectsProgress * 1.5);
+        const skillsX = -transitionProgress * 100;
+        const skillsOpacity = Math.max(0, 1 - transitionProgress * 1.2);
+        skillsSceneContainerRef.current.style.transform = `translateX(${skillsX}vw)`;
+        skillsSceneContainerRef.current.style.opacity = skillsOpacity;
       }
 
-      // Slide Projects Container in from Right and scroll track horizontally
+      // Phase 4: Horizontal Project Track Translation (0.60 -> 1.00)
+      const trackProgress = Math.max(0, Math.min(1, (rawProgress - 0.60) / 0.40));
+
       if (projectsContainerRef.current && projectsTrackRef.current) {
+        // Container enters from right (100vw -> 0vw) during transition phase
+        const containerX = (1 - transitionProgress) * 100;
+        
         const trackWidth = projectsTrackRef.current.scrollWidth;
         const viewportWidth = window.innerWidth;
         const maxTrackScroll = Math.max(0, trackWidth - viewportWidth + (isMobile ? 40 : 120));
-
-        // Start off-screen right (100vw), slide in and translate track horizontally
-        const containerX = (1 - Math.min(1, projectsProgress * 2.5)) * 100;
-        const trackX = projectsProgress * maxTrackScroll;
+        const trackX = trackProgress * maxTrackScroll;
 
         projectsContainerRef.current.style.transform = `translateX(${containerX}vw)`;
         projectsTrackRef.current.style.transform = `translateX(${-trackX}px)`;
-        projectsContainerRef.current.style.opacity = Math.min(1, projectsProgress * 3.0);
+        projectsContainerRef.current.style.opacity = Math.min(1, transitionProgress * 2.0);
       }
 
       // Fade in fixed Projects header
       if (projectsHeaderRef.current) {
-        projectsHeaderRef.current.style.opacity = Math.min(1, projectsProgress * 2.5);
+        projectsHeaderRef.current.style.opacity = Math.min(1, transitionProgress * 2.0);
       }
 
       // Update bottom progress bar width
