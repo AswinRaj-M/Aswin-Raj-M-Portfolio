@@ -1,21 +1,31 @@
 import React, { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
+import * as THREE from 'three';
 import SkillLogo from './SkillLogo';
 
 export default function SkillCard({ skill, progressRef, isMobile }) {
   const cardRef = useRef();
   const htmlWrapperRef = useRef();
+  const smoothedProgressRef = useRef(0);
   const [isHovered, setIsHovered] = useState(false);
 
   // Target position based on screen type
   const targetPos = isMobile ? skill.mobilePos : skill.desktopPos;
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (!cardRef.current) return;
 
-    // Read smooth scroll progress directly without triggering React re-renders
-    const progress = progressRef.current || 0;
+    const targetProgress = progressRef.current || 0;
+    // Frame-rate independent physics damping synchronized with Lenis
+    smoothedProgressRef.current = THREE.MathUtils.damp(
+      smoothedProgressRef.current,
+      targetProgress,
+      12,
+      delta
+    );
+
+    const progress = smoothedProgressRef.current;
     const startOffset = skill.delay * 0.35;
     const rawProgress = Math.max(0, Math.min(1, (progress - startOffset) / (1 - startOffset)));
     
@@ -31,17 +41,22 @@ export default function SkillCard({ skill, progressRef, isMobile }) {
     // Bring card significantly forward on Z-axis when hovered (+1.25 world units)
     const hoverZOffset = isHovered ? 1.25 : 0;
 
-    // Current 3D position
-    const currentX = targetPos[0] * easedProgress + (isHovered ? 0 : floatX);
-    const currentY = targetPos[1] * easedProgress + (isHovered ? 0 : floatY);
-    const currentZ = targetPos[2] * easedProgress + hoverZOffset;
+    const targetX = targetPos[0] * easedProgress + (isHovered ? 0 : floatX);
+    const targetY = targetPos[1] * easedProgress + (isHovered ? 0 : floatY);
+    const targetZ = targetPos[2] * easedProgress + hoverZOffset;
 
-    cardRef.current.position.set(currentX, currentY, currentZ);
+    // Smoothly damp 3D position & rotation for 100% fluid animation
+    cardRef.current.position.x = THREE.MathUtils.damp(cardRef.current.position.x, targetX, 14, delta);
+    cardRef.current.position.y = THREE.MathUtils.damp(cardRef.current.position.y, targetY, 14, delta);
+    cardRef.current.position.z = THREE.MathUtils.damp(cardRef.current.position.z, targetZ, 14, delta);
 
-    // Straighten rotation toward camera when hovered for 100% clarity
-    cardRef.current.rotation.x = isHovered ? 0 : skill.rotation[0];
-    cardRef.current.rotation.y = isHovered ? 0 : skill.rotation[1];
-    cardRef.current.rotation.z = isHovered ? 0 : skill.rotation[2];
+    const targetRotX = isHovered ? 0 : skill.rotation[0];
+    const targetRotY = isHovered ? 0 : skill.rotation[1];
+    const targetRotZ = isHovered ? 0 : skill.rotation[2];
+
+    cardRef.current.rotation.x = THREE.MathUtils.damp(cardRef.current.rotation.x, targetRotX, 14, delta);
+    cardRef.current.rotation.y = THREE.MathUtils.damp(cardRef.current.rotation.y, targetRotY, 14, delta);
+    cardRef.current.rotation.z = THREE.MathUtils.damp(cardRef.current.rotation.z, targetRotZ, 14, delta);
 
     // Scale & opacity
     const baseScale = 0.05 + easedProgress * 0.95;

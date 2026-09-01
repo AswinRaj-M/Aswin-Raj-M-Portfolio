@@ -11,7 +11,6 @@ import SectionTitle from '../../components/common/SectionTitle';
 export default function HeroSkillsExperience() {
   const sectionRef = useRef(null);
   const progressRef = useRef(0);
-  const targetProgressRef = useRef(0);
   
   const heroContentRef = useRef(null);
   const progressBarRef = useRef(null);
@@ -45,8 +44,6 @@ export default function HeroSkillsExperience() {
   useEffect(() => {
     if (prefersReducedMotion) return;
 
-    let animFrameId;
-
     const handleScroll = () => {
       if (!sectionRef.current) return;
       const rect = sectionRef.current.getBoundingClientRect();
@@ -56,45 +53,35 @@ export default function HeroSkillsExperience() {
       if (totalScrollableDistance <= 0) return;
 
       const progress = Math.max(0, Math.min(1, -rect.top / totalScrollableDistance));
-      targetProgressRef.current = progress;
-    };
+      progressRef.current = progress;
 
-    // Smooth RAF animation loop updating progressRef & HTML overlays directly
-    const updateLoop = () => {
-      const target = targetProgressRef.current;
-      progressRef.current += (target - progressRef.current) * 0.14;
-      const curr = progressRef.current;
-
-      // Update hero elements opacity & transform
+      // Update hero elements opacity & transform directly
       if (heroContentRef.current) {
-        const heroOpacity = Math.max(0, 1 - curr * 3.5);
+        const heroOpacity = Math.max(0, 1 - progress * 3.5);
         heroContentRef.current.style.opacity = heroOpacity;
-        heroContentRef.current.style.transform = `scale(${1 - curr * 0.15}) translateY(${-curr * 60}px)`;
+        heroContentRef.current.style.transform = `scale(${1 - progress * 0.15}) translateY(${-progress * 60}px)`;
         heroContentRef.current.style.pointerEvents = heroOpacity > 0.2 ? 'auto' : 'none';
       }
 
-      // Update progress bar
+      // Update progress bar width
       if (progressBarRef.current) {
-        progressBarRef.current.style.width = `${Math.min(100, curr * 100)}%`;
+        progressBarRef.current.style.width = `${Math.min(100, progress * 100)}%`;
       }
-
-      animFrameId = requestAnimationFrame(updateLoop);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+
+    let lenisUnsub;
     if (window.lenis) {
       window.lenis.on('scroll', handleScroll);
+      lenisUnsub = () => window.lenis.off('scroll', handleScroll);
     }
 
     handleScroll();
-    animFrameId = requestAnimationFrame(updateLoop);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      if (window.lenis) {
-        window.lenis.off('scroll', handleScroll);
-      }
-      cancelAnimationFrame(animFrameId);
+      if (lenisUnsub) lenisUnsub();
     };
   }, [prefersReducedMotion]);
 

@@ -63,37 +63,45 @@ function BackgroundParticles({ isMobile }) {
 
 // Camera Rig controller for smooth camera zoom back on scroll
 function CameraRig({ progressRef }) {
-  useFrame(({ camera }) => {
+  useFrame(({ camera }, delta) => {
     const progress = progressRef.current || 0;
     const targetZ = 6.8 + progress * 1.4;
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.08);
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 12, delta);
     camera.lookAt(0, 0, 0);
   });
 
   return null;
 }
 
-// Central "Aswin Raj M" Core Identity Title Component
+// Central Core Identity Title Component
 function CentralNameTitle({ progressRef, isMobile }) {
   const titleGroupRef = useRef();
   const titleDivRef = useRef();
   const glowRef = useRef();
+  const smoothedProgressRef = useRef(0);
 
-  useFrame((state) => {
-    const progress = progressRef.current || 0;
+  useFrame((state, delta) => {
+    const targetProgress = progressRef.current || 0;
+    smoothedProgressRef.current = THREE.MathUtils.damp(
+      smoothedProgressRef.current,
+      targetProgress,
+      12,
+      delta
+    );
+
+    const progress = smoothedProgressRef.current;
     const floatY = Math.sin(state.clock.getElapsedTime() * 1.2) * 0.05;
-    const titleZ = -progress * 1.6;
+    const targetZ = -progress * 1.6;
 
     if (titleGroupRef.current) {
       titleGroupRef.current.position.y = floatY;
-      titleGroupRef.current.position.z = titleZ;
+      titleGroupRef.current.position.z = THREE.MathUtils.damp(titleGroupRef.current.position.z, targetZ, 14, delta);
     }
 
-    // Name Scale lerps from 1.0 (at start) down to 0.42 (full skills composition)
     const titleScale = Math.max(0.4, 1.0 - progress * 0.6);
     if (titleDivRef.current) {
       titleDivRef.current.style.transform = `scale(${titleScale})`;
-      titleDivRef.current.style.opacity = Math.min(1, progress * 4); // Fades in smoothly as HTML hero text fades out
+      titleDivRef.current.style.opacity = Math.min(1, progress * 4);
     }
 
     if (glowRef.current) {
