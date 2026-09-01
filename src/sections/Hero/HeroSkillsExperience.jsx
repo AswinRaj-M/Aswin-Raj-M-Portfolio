@@ -194,20 +194,20 @@ export default function HeroSkillsExperience() {
           </div>
 
           {/* Right 100vw Pane: Projects Section & Cards Track */}
-          <div className="relative w-[100vw] h-full shrink-0 flex flex-col justify-between py-8 sm:py-12 pointer-events-auto">
+          <div className="relative w-[100vw] h-full shrink-0 flex flex-col justify-between py-4 sm:py-6 pointer-events-auto">
             {/* Projects Header Overlay */}
             <div
               ref={projectsHeaderRef}
-              className="relative z-20 max-w-6xl mx-auto w-full text-center px-4 shrink-0 transition-opacity duration-150"
+              className="relative z-20 max-w-6xl mx-auto w-full text-center px-4 shrink-0 transition-opacity duration-150 pt-16 sm:pt-20"
               style={{ opacity: 0 }}
             >
-              <span className="px-3.5 py-1.5 rounded-full bg-[#10101A]/90 border border-[#8B5CF6]/40 text-xs font-bold text-[#A78BFA] uppercase tracking-wider backdrop-blur-md shadow-md inline-block mb-2">
+              <span className="px-3 py-1 rounded-full bg-[#10101A]/90 border border-[#8B5CF6]/40 text-[11px] font-bold text-[#A78BFA] uppercase tracking-wider backdrop-blur-md shadow-md inline-block mb-1">
                 FEATURED WORK
               </span>
-              <h2 className="text-3xl sm:text-5xl font-black text-[#F5F3FF] tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-black text-[#F5F3FF] tracking-tight">
                 My Projects
               </h2>
-              <p className="text-sm sm:text-base text-[#9CA3AF] mt-2 max-w-xl mx-auto">
+              <p className="text-xs sm:text-sm text-[#9CA3AF] mt-1 max-w-xl mx-auto">
                 Scroll horizontally to explore my featured full-stack applications & details.
               </p>
             </div>
@@ -216,7 +216,7 @@ export default function HeroSkillsExperience() {
             <div className="relative z-10 w-full my-auto overflow-hidden">
               <div
                 ref={projectsTrackRef}
-                className="flex items-center gap-6 sm:gap-10 px-6 sm:px-16 w-max"
+                className="flex items-center gap-5 sm:gap-8 px-6 sm:px-16 w-max"
                 style={{ transform: 'translateX(0px)' }}
               >
                 {projectsData.map((project, index) => (
