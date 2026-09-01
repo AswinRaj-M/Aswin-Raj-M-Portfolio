@@ -84,10 +84,10 @@ export default function SkillCard({ skill, progressRef, isMobile }) {
           ref={htmlWrapperRef}
           onMouseEnter={() => !isMobile && setIsHovered(true)}
           onMouseLeave={() => !isMobile && setIsHovered(false)}
-          className={`relative group cursor-pointer select-none rounded-2xl p-4 sm:p-5 flex items-center gap-3 sm:gap-4 border backdrop-blur-xl transition-all duration-300 ${
+          className={`relative group cursor-pointer select-none rounded-2xl p-4 sm:p-5 flex items-center gap-3 sm:gap-4 border transition-all duration-300 ${
             isHovered
-              ? 'bg-[#181829]/98 border-[#8B5CF6] scale-110 shadow-[0_0_50px_rgba(139,92,246,0.7)]'
-              : 'bg-[#12121B]/90 border-[#252535] hover:border-[#8B5CF6]/50 shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
+              ? 'bg-[#181829]/98 border-[#8B5CF6] scale-110 shadow-[0_0_40px_rgba(139,92,246,0.7)]'
+              : 'bg-[#12121B]/95 border-[#252535] hover:border-[#8B5CF6]/50 shadow-[0_10px_25px_rgba(0,0,0,0.5)]'
           }`}
           style={{
             minWidth: isMobile ? '135px' : '175px',

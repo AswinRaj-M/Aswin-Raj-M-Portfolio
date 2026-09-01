@@ -44,19 +44,18 @@ export default function HeroSkillsExperience() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Multi-Phase Lenis Scroll Handler
+  // Multi-Phase Ultra Smooth Lenis & RAF Scroll Controller
   useEffect(() => {
     if (prefersReducedMotion) return;
 
-    const handleScroll = () => {
-      if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const totalScrollableDistance = rect.height - windowHeight;
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let animFrameId;
 
-      if (totalScrollableDistance <= 0) return;
-
-      const rawProgress = Math.max(0, Math.min(1, -rect.top / totalScrollableDistance));
+    const updatePosition = () => {
+      // Lerp currentProgress smoothly towards targetProgress
+      currentProgress += (targetProgress - currentProgress) * 0.1;
+      const rawProgress = Math.max(0, Math.min(1, currentProgress));
 
       // Phase 1: Hero Text Fade Out (0.00 -> 0.15)
       if (heroContentRef.current) {
@@ -74,7 +73,7 @@ export default function HeroSkillsExperience() {
       const slideProgress = Math.max(0, Math.min(1, (rawProgress - 0.38) / 0.24));
 
       if (mainHorizontalTrackRef.current) {
-        mainHorizontalTrackRef.current.style.transform = `translateX(${-slideProgress * 100}vw)`;
+        mainHorizontalTrackRef.current.style.transform = `translate3d(${-slideProgress * 100}vw, 0, 0)`;
       }
 
       // Phase 4: Translate Project Cards Track Horizontally (0.62 -> 1.00)
@@ -86,7 +85,7 @@ export default function HeroSkillsExperience() {
         const maxTrackScroll = Math.max(0, trackWidth - viewportWidth + (isMobile ? 40 : 120));
         const trackX = trackProgress * maxTrackScroll;
 
-        projectsTrackRef.current.style.transform = `translateX(${-trackX}px)`;
+        projectsTrackRef.current.style.transform = `translate3d(${-trackX}px, 0, 0)`;
       }
 
       // Fade in fixed Projects header during slide transition
@@ -98,6 +97,19 @@ export default function HeroSkillsExperience() {
       if (progressBarRef.current) {
         progressBarRef.current.style.width = `${Math.min(100, rawProgress * 100)}%`;
       }
+
+      animFrameId = requestAnimationFrame(updatePosition);
+    };
+
+    const handleScroll = () => {
+      if (!sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const totalScrollableDistance = rect.height - windowHeight;
+
+      if (totalScrollableDistance <= 0) return;
+
+      targetProgress = Math.max(0, Math.min(1, -rect.top / totalScrollableDistance));
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -109,8 +121,10 @@ export default function HeroSkillsExperience() {
     }
 
     handleScroll();
+    animFrameId = requestAnimationFrame(updatePosition);
 
     return () => {
+      cancelAnimationFrame(animFrameId);
       window.removeEventListener('scroll', handleScroll);
       if (lenisUnsub) lenisUnsub();
     };
@@ -186,7 +200,7 @@ export default function HeroSkillsExperience() {
         <div
           ref={mainHorizontalTrackRef}
           className="absolute inset-0 z-0 flex w-[200vw] h-full"
-          style={{ transform: 'translateX(0vw)' }}
+          style={{ transform: 'translate3d(0vw, 0, 0)', willChange: 'transform' }}
         >
           {/* Left 100vw Pane: 3D Skills Scene */}
           <div className="relative w-[100vw] h-full shrink-0">
@@ -217,7 +231,7 @@ export default function HeroSkillsExperience() {
               <div
                 ref={projectsTrackRef}
                 className="flex items-center gap-5 sm:gap-8 px-6 sm:px-16 w-max"
-                style={{ transform: 'translateX(0px)' }}
+                style={{ transform: 'translate3d(0px, 0, 0)', willChange: 'transform' }}
               >
                 {projectsData.map((project, index) => (
                   <ProjectCard key={project.id} project={project} index={index} />
