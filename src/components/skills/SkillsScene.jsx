@@ -73,11 +73,10 @@ function CameraRig({ progressRef }) {
   return null;
 }
 
-// Central "ASWIN RAJ" Title Component that shrinks & recedes into space on scroll
+// Central "Aswin Raj M" Core Identity Title Component
 function CentralNameTitle({ progressRef, isMobile }) {
   const titleGroupRef = useRef();
   const titleDivRef = useRef();
-  const subtitleRef = useRef();
   const glowRef = useRef();
 
   useFrame((state) => {
@@ -90,13 +89,11 @@ function CentralNameTitle({ progressRef, isMobile }) {
       titleGroupRef.current.position.z = titleZ;
     }
 
-    const titleScale = Math.max(0.38, 1.0 - progress * 0.58);
+    // Name Scale lerps from 1.0 (at start) down to 0.42 (full skills composition)
+    const titleScale = Math.max(0.4, 1.0 - progress * 0.6);
     if (titleDivRef.current) {
       titleDivRef.current.style.transform = `scale(${titleScale})`;
-    }
-
-    if (subtitleRef.current) {
-      subtitleRef.current.style.opacity = Math.max(0, 1 - progress * 1.5);
+      titleDivRef.current.style.opacity = Math.min(1, progress * 4); // Fades in smoothly as HTML hero text fades out
     }
 
     if (glowRef.current) {
@@ -115,35 +112,21 @@ function CentralNameTitle({ progressRef, isMobile }) {
         <div
           ref={titleDivRef}
           className="relative text-center select-none flex flex-col items-center justify-center transition-transform duration-75"
-          style={{ transform: 'scale(1)' }}
+          style={{ transform: 'scale(1)', opacity: 0 }}
         >
           {/* Ambient Glow Aura behind Title */}
           <div
             ref={glowRef}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] h-[150px] sm:h-[220px] bg-[#8B5CF6] rounded-full blur-[100px] pointer-events-none transition-opacity duration-200"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[550px] h-[160px] sm:h-[230px] bg-[#8B5CF6] rounded-full blur-[100px] pointer-events-none transition-opacity duration-200"
             style={{ opacity: 0.7 }}
           />
 
-          {/* Subtitle / Eyebrow */}
-          <span className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-[#A78BFA] uppercase mb-2 block drop-shadow-md">
-            MY SKILLS UNIVERSE
-          </span>
-
-          {/* Large Centered "ASWIN RAJ" Heading */}
-          <h2 className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-[#F5F3FF] leading-none whitespace-nowrap drop-shadow-[0_0_35px_rgba(139,92,246,0.5)]">
+          {/* Large Centered "Aswin Raj M" Heading */}
+          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-[#F5F3FF] leading-none whitespace-nowrap drop-shadow-[0_0_40px_rgba(139,92,246,0.5)]">
             <span className="text-gradient block bg-clip-text text-transparent bg-gradient-to-r from-[#F5F3FF] via-[#A78BFA] to-[#8B5CF6]">
-              ASWIN RAJ
+              Aswin Raj M
             </span>
-          </h2>
-
-          {/* Secondary Subtitle */}
-          <p
-            ref={subtitleRef}
-            className="text-xs sm:text-base font-medium text-[#9CA3AF] mt-3 tracking-wider transition-opacity duration-150"
-            style={{ opacity: 1 }}
-          >
-            Scroll to explore my tech stack
-          </p>
+          </h1>
         </div>
       </Html>
     </group>
@@ -169,7 +152,7 @@ export default function SkillsScene({ progressRef, isMobile }) {
         {/* Background Particles */}
         <BackgroundParticles isMobile={isMobile} />
 
-        {/* Central Shrinking ASWIN RAJ Title */}
+        {/* Central Shrinking Aswin Raj M Core Title */}
         <CentralNameTitle progressRef={progressRef} isMobile={isMobile} />
 
         {/* 10 Emergent Skill Cards */}
