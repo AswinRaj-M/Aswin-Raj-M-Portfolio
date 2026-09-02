@@ -14,7 +14,7 @@ const skillsList = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#08080D] relative border-t border-[#252535]">
+    <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#08080D] relative">
       <div className="max-w-5xl mx-auto">
         <SectionTitle
           badge="TECH STACK"

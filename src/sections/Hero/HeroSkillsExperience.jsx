@@ -145,7 +145,7 @@ export default function HeroSkillsExperience() {
             <p className="text-[#9CA3AF] text-lg max-w-2xl mb-8">{personalData.description}</p>
           </div>
         </section>
-        <section id="projects" className="py-20 px-4 bg-[#08080D] border-t border-[#252535]">
+        <section id="projects" className="py-20 px-4 bg-[#08080D]">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold text-[#F5F3FF] text-center mb-8">Featured Projects</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
