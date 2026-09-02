@@ -26,7 +26,8 @@ export default function SkillCard({ skill, progressRef, isMobile }) {
     );
 
     const progress = smoothedProgressRef.current;
-    const startOffset = skill.delay * 0.35;
+    // Staggered start offset: On mobile, delay factor is scaled so cards pop in one by one in sequence
+    const startOffset = isMobile ? Math.min(0.65, skill.delay * 1.3) : skill.delay * 0.35;
     const rawProgress = Math.max(0, Math.min(1, (progress - startOffset) / (1 - startOffset)));
     
     // Smooth cubic easing for emergence animation
@@ -35,8 +36,8 @@ export default function SkillCard({ skill, progressRef, isMobile }) {
       : 1 - Math.pow(-2 * rawProgress + 2, 3) / 2;
 
     const time = state.clock.getElapsedTime() * skill.floatSpeed;
-    const floatY = Math.sin(time + skill.delay * 10) * 0.12 * easedProgress;
-    const floatX = Math.cos(time * 0.8 + skill.delay * 5) * 0.06 * easedProgress;
+    const floatY = Math.sin(time + skill.delay * 10) * (isMobile ? 0.05 : 0.12) * easedProgress;
+    const floatX = Math.cos(time * 0.8 + skill.delay * 5) * (isMobile ? 0.03 : 0.06) * easedProgress;
 
     // Bring card significantly forward on Z-axis when hovered (+1.25 world units)
     const hoverZOffset = isHovered ? 1.25 : 0;
@@ -77,20 +78,20 @@ export default function SkillCard({ skill, progressRef, isMobile }) {
       <Html
         transform
         center
-        distanceFactor={isMobile ? 7.5 : 9}
+        distanceFactor={isMobile ? 6.5 : 9}
         zIndexRange={isHovered ? [9999, 5000] : [100, 0]}
       >
         <div
           ref={htmlWrapperRef}
           onMouseEnter={() => !isMobile && setIsHovered(true)}
           onMouseLeave={() => !isMobile && setIsHovered(false)}
-          className={`relative group cursor-pointer select-none rounded-2xl p-4 sm:p-5 flex items-center gap-3 sm:gap-4 border transition-all duration-300 ${
+          className={`relative group cursor-pointer select-none rounded-xl sm:rounded-2xl p-2.5 sm:p-5 flex items-center gap-2 sm:gap-4 border transition-all duration-300 ${
             isHovered
               ? 'bg-[#181829]/98 border-[#8B5CF6] scale-110 shadow-[0_0_40px_rgba(139,92,246,0.7)]'
               : 'bg-[#12121B]/95 border-[#252535] hover:border-[#8B5CF6]/50 shadow-[0_10px_25px_rgba(0,0,0,0.5)]'
           }`}
           style={{
-            minWidth: isMobile ? '135px' : '175px',
+            minWidth: isMobile ? '120px' : '175px',
             borderColor: isHovered ? skill.color : undefined,
             boxShadow: isHovered
               ? `0 0 45px ${skill.glowColor}, 0 0 15px ${skill.color}`

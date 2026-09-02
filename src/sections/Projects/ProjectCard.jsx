@@ -5,7 +5,7 @@ import { GithubIcon } from '../../components/common/Icons';
 export default function ProjectCard({ project, index = 0 }) {
   return (
     <div
-      className="group relative w-[70vw] sm:w-[290px] md:w-[320px] shrink-0 bg-[#12121B]/95 rounded-xl border border-[#252535] hover:border-[#8B5CF6]/70 transition-all duration-300 overflow-hidden shadow-[0_10px_25px_rgba(0,0,0,0.6)] hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] flex flex-col justify-between select-none"
+      className="group relative w-[84vw] max-w-[320px] sm:w-[290px] md:w-[320px] shrink-0 bg-[#12121B]/95 rounded-xl border border-[#252535] hover:border-[#8B5CF6]/70 transition-all duration-300 overflow-hidden shadow-[0_10px_25px_rgba(0,0,0,0.6)] hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] flex flex-col justify-between select-none"
     >
       {/* Project Image Preview Container */}
       <div className="relative aspect-[16/7.5] w-full overflow-hidden bg-[#08080D]">
@@ -18,10 +18,10 @@ export default function ProjectCard({ project, index = 0 }) {
         <div className="absolute inset-0 bg-gradient-to-t from-[#12121B] via-[#12121B]/20 to-transparent" />
         
         {/* Project Number & Category Badge */}
-        <div className="absolute top-2 left-2 flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#08080D]/90 border border-[#8B5CF6]/40 text-[9.5px] font-bold text-[#A78BFA] backdrop-blur-md shadow-md">
-          <span>0{index + 1}</span>
-          <span className="text-[#252535]">|</span>
-          <span className="uppercase text-[8px] tracking-wider">{project.category}</span>
+        <div className="absolute top-2 left-2 flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#08080D]/90 border border-[#8B5CF6]/40 text-[9.5px] font-bold text-[#A78BFA] backdrop-blur-md shadow-md max-w-[85%] overflow-hidden">
+          <span className="shrink-0">0{index + 1}</span>
+          <span className="text-[#252535] shrink-0">|</span>
+          <span className="uppercase text-[8px] tracking-wider truncate">{project.category}</span>
         </div>
       </div>
 
@@ -30,7 +30,7 @@ export default function ProjectCard({ project, index = 0 }) {
         <div>
           {/* Header & Live Icon */}
           <div className="flex items-start justify-between mb-1">
-            <h3 className="text-sm sm:text-base font-extrabold text-[#F5F3FF] group-hover:text-[#A78BFA] transition-colors leading-tight">
+            <h3 className="text-sm sm:text-base font-extrabold text-[#F5F3FF] group-hover:text-[#A78BFA] transition-colors leading-snug line-clamp-2">
               {project.title}
             </h3>
             <a

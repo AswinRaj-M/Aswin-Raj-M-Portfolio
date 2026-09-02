@@ -94,7 +94,7 @@ function CentralNameTitle({ progressRef, isMobile }) {
     const targetZ = -progress * 1.6;
 
     if (titleGroupRef.current) {
-      titleGroupRef.current.position.y = floatY;
+      titleGroupRef.current.position.y = (isMobile ? 3.1 : 0) + floatY;
       titleGroupRef.current.position.z = THREE.MathUtils.damp(titleGroupRef.current.position.z, targetZ, 14, delta);
     }
 
