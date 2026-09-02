@@ -71,7 +71,7 @@ export default function Projects() {
             title="My Projects"
             subtitle="A selection of recent projects showcasing full-stack web applications and clean code."
           />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+          <div className="flex flex-wrap justify-center gap-8 mt-12">
             {projectsData.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />
             ))}
@@ -105,10 +105,10 @@ export default function Projects() {
         </div>
 
         {/* Horizontal Project Track */}
-        <div className="relative z-10 w-full my-auto overflow-hidden">
+        <div className="relative z-10 w-full my-auto flex justify-center items-center overflow-hidden">
           <div
             ref={trackRef}
-            className="flex items-center gap-6 sm:gap-10 px-6 sm:px-16 w-max transition-transform duration-75 ease-out"
+            className="flex items-center justify-center gap-6 sm:gap-10 px-6 sm:px-16 w-max mx-auto transition-transform duration-75 ease-out"
             style={{ transform: 'translateX(0px)' }}
           >
             {projectsData.map((project, index) => (
@@ -128,7 +128,7 @@ export default function Projects() {
                 style={{ width: '0%' }}
               />
             </div>
-            <span>04</span>
+            <span>0{projectsData.length}</span>
           </div>
           <span className="text-[10px] tracking-widest text-[#A78BFA] uppercase font-semibold">
             HORIZONTAL PROJECT EXPERIENCE

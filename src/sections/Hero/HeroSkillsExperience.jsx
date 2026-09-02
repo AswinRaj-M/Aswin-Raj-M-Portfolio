@@ -227,10 +227,10 @@ export default function HeroSkillsExperience() {
             </div>
 
             {/* Horizontal Projects Track */}
-            <div className="relative z-10 w-full my-auto overflow-hidden">
+            <div className="relative z-10 w-full my-auto flex justify-center items-center overflow-hidden">
               <div
                 ref={projectsTrackRef}
-                className="flex items-center gap-5 sm:gap-8 px-6 sm:px-16 w-max"
+                className="flex items-center justify-center gap-5 sm:gap-8 px-6 sm:px-16 w-max mx-auto"
                 style={{ transform: 'translate3d(0px, 0, 0)', willChange: 'transform' }}
               >
                 {projectsData.map((project, index) => (

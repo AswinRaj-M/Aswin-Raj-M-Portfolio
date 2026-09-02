@@ -34,11 +34,11 @@ export default function ProjectCard({ project, index = 0 }) {
               {project.title}
             </h3>
             <a
-              href={project.liveDemo}
+              href={project.liveDemo || project.github}
               target="_blank"
               rel="noopener noreferrer"
               className="p-1 rounded-full bg-[#10101A] border border-[#252535] text-[#9CA3AF] group-hover:text-[#F5F3FF] group-hover:border-[#8B5CF6]/50 transition-all shrink-0 ml-1"
-              aria-label="View live demo"
+              aria-label={project.liveDemo ? "View live demo" : "View source on GitHub"}
             >
               <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
@@ -86,15 +86,22 @@ export default function ProjectCard({ project, index = 0 }) {
               <GithubIcon size={12} />
               <span>Source</span>
             </a>
-            <a
-              href={project.liveDemo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1 py-1 px-2 rounded-lg bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-[9.5px] font-semibold text-[#F5F3FF] hover:bg-[#8B5CF6] transition-all shadow-[0_0_8px_rgba(139,92,246,0.2)]"
-            >
-              <ExternalLink size={12} />
-              <span>Live Demo</span>
-            </a>
+            {project.liveDemo ? (
+              <a
+                href={project.liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 inline-flex items-center justify-center gap-1 py-1 px-2 rounded-lg bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-[9.5px] font-semibold text-[#F5F3FF] hover:bg-[#8B5CF6] transition-all shadow-[0_0_8px_rgba(139,92,246,0.2)]"
+              >
+                <ExternalLink size={12} />
+                <span>Live Demo</span>
+              </a>
+            ) : (
+              <span className="flex-1 inline-flex items-center justify-center gap-1 py-1 px-2 rounded-lg bg-[#10101A] border border-[#252535] text-[9.5px] font-semibold text-[#9CA3AF] opacity-80 cursor-default">
+                <ExternalLink size={12} />
+                <span>Hosting Soon</span>
+              </span>
+            )}
           </div>
         </div>
       </div>
