@@ -15,6 +15,8 @@ export default function HeroSkillsExperience() {
   
   const heroContentRef = useRef(null);
   const mainHorizontalTrackRef = useRef(null);
+  const skillsPaneRef = useRef(null);
+  const projectsPaneRef = useRef(null);
   const projectsTrackRef = useRef(null);
   const progressBarRef = useRef(null);
   const projectsHeaderRef = useRef(null);
@@ -76,6 +78,25 @@ export default function HeroSkillsExperience() {
         mainHorizontalTrackRef.current.style.transform = `translate3d(${-slideProgress * 100}vw, 0, 0)`;
       }
 
+      // Smoothly fade out Skills pane during slide transition so cards don't overlap side-by-side on screen
+      if (skillsPaneRef.current) {
+        const skillsOpacity = Math.max(0, 1 - slideProgress * 2.2);
+        skillsPaneRef.current.style.opacity = skillsOpacity;
+        skillsPaneRef.current.style.pointerEvents = skillsOpacity > 0.1 ? 'auto' : 'none';
+      }
+
+      // Smoothly fade in Projects pane as it slides into view
+      if (projectsPaneRef.current) {
+        const projectsOpacity = Math.max(0, (slideProgress - 0.25) / 0.75);
+        projectsPaneRef.current.style.opacity = projectsOpacity;
+        projectsPaneRef.current.style.pointerEvents = projectsOpacity > 0.1 ? 'auto' : 'none';
+      }
+
+      // Fade in fixed Projects header during slide transition
+      if (projectsHeaderRef.current) {
+        projectsHeaderRef.current.style.opacity = Math.min(1, Math.max(0, (slideProgress - 0.25) / 0.75));
+      }
+
       // Phase 4: Translate Project Cards Track Horizontally (0.62 -> 1.00)
       const trackProgress = Math.max(0, Math.min(1, (rawProgress - 0.62) / 0.38));
 
@@ -86,11 +107,6 @@ export default function HeroSkillsExperience() {
         const trackX = trackProgress * maxTrackScroll;
 
         projectsTrackRef.current.style.transform = `translate3d(${-trackX}px, 0, 0)`;
-      }
-
-      // Fade in fixed Projects header during slide transition
-      if (projectsHeaderRef.current) {
-        projectsHeaderRef.current.style.opacity = Math.min(1, slideProgress * 2.0);
       }
 
       // Update bottom progress bar width
@@ -203,12 +219,19 @@ export default function HeroSkillsExperience() {
           style={{ transform: 'translate3d(0vw, 0, 0)', willChange: 'transform' }}
         >
           {/* Left 100vw Pane: 3D Skills Scene */}
-          <div className="relative w-[100vw] h-full shrink-0">
+          <div
+            ref={skillsPaneRef}
+            className="relative w-[100vw] h-full shrink-0 overflow-hidden transition-opacity duration-75"
+          >
             <SkillsScene progressRef={skills3DProgressRef} isMobile={isMobile} />
           </div>
 
           {/* Right 100vw Pane: Projects Section & Cards Track */}
-          <div className="relative w-[100vw] h-full shrink-0 flex flex-col justify-between py-4 sm:py-6 pointer-events-auto">
+          <div
+            ref={projectsPaneRef}
+            className="relative w-[100vw] h-full shrink-0 flex flex-col justify-between py-4 sm:py-6 pointer-events-auto overflow-hidden transition-opacity duration-75"
+            style={{ opacity: 0 }}
+          >
             {/* Projects Header Overlay */}
             <div
               ref={projectsHeaderRef}
