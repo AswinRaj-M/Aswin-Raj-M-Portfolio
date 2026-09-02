@@ -85,7 +85,7 @@ export default function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative w-full bg-[#08080D]"
+      className="relative w-full bg-[#08080D] border-t border-[#252535]"
       style={{ height: '350vh' }}
     >
       {/* Sticky Viewport Container */}
