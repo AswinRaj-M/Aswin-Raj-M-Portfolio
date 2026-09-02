@@ -105,10 +105,10 @@ export default function Projects() {
         </div>
 
         {/* Horizontal Project Track */}
-        <div className="relative z-10 w-full my-auto flex justify-center items-center overflow-hidden">
+        <div className="relative z-10 w-full my-auto flex justify-start md:justify-center items-center overflow-hidden">
           <div
             ref={trackRef}
-            className="flex items-center justify-center gap-6 sm:gap-10 px-6 sm:px-16 w-max mx-auto transition-transform duration-75 ease-out"
+            className="flex items-center justify-start md:justify-center gap-4 sm:gap-10 px-6 sm:px-16 w-max transition-transform duration-75 ease-out"
             style={{ transform: 'translateX(0px)' }}
           >
             {projectsData.map((project, index) => (
