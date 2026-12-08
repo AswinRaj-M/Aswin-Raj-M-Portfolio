@@ -10,10 +10,13 @@ export const projectsData = [
       "Interactive event browsing & booking workflows",
       "Full MERN stack backend REST API & database management"
     ],
-    image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1000&auto=format&fit=crop",
+    image: "/images/projects/event-booking.jpg",
+    imageAlt: "Festivo event booking landing page, captured from the application source",
+    previewLabel: "Festivo",
     techStack: ["React", "Node.js", "Express", "MongoDB", "Socket.io"],
     github: "https://github.com/AswinRaj-M/Event-Booking-Application",
-    liveDemo: null,
+    liveDemo: "https://festivo.aswinrajm.site/",
+    liveDemoLabel: "View Project",
     featured: true
   },
   {
@@ -26,7 +29,9 @@ export const projectsData = [
       "Real-time bidirectional communication using Socket.io",
       "Event-driven architecture with connection state management"
     ],
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop",
+    image: "/images/projects/chat-application.jpg",
+    imageAlt: "Nexus messaging application landing page, captured from the live application",
+    previewLabel: "Nexus",
     techStack: ["React", "Node.js", "Socket.io", "Express"],
     github: "https://github.com/AswinRaj-M/chat-application",
     liveDemo: "https://chat-application-omega-ten.vercel.app/",

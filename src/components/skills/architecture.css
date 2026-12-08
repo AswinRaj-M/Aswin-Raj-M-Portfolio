@@ -1,0 +1,62 @@
+.architecture {
+  width: 100%; height: 100%; color: #f5f3ff; position: relative;
+  background: radial-gradient(ellipse at 68% 48%, #111128 0%, #0c0c18 39%, #08080d 76%);
+}
+.arch-layout {
+  width: min(100%, 1570px); margin: auto; height: 100%; padding: 88px clamp(24px, 4.2vw, 80px) 42px;
+  display: grid; grid-template-columns: clamp(240px, 23vw, 345px) minmax(0, 1fr);
+  align-items: center; column-gap: clamp(6px, 1vw, 24px);
+}
+.arch-index { position: relative; z-index: 1; }
+.arch-kicker, .arch-services h3, .arch-tools h3 {
+  font: 600 10px/1.4 ui-monospace, Consolas, monospace; text-transform: uppercase; letter-spacing: .15em; color: #beb7cf;
+}
+.arch-kicker { display: flex; align-items: center; gap: 11px; margin-bottom: 15px; color: #b5a6d9; }
+.arch-kicker i { width: 27px; height: 2px; background: #a78bfa; }
+.arch-index h2 { font-size: clamp(38px, 4.25vw, 70px); line-height: .98; letter-spacing: -.065em; font-weight: 760; }
+.arch-index h2 em { font-style: normal; color: #b6a8da; }
+.arch-layers { margin-top: clamp(20px, 4vh, 42px); border-top: 1px solid #35303f; }
+.arch-layers li { border-bottom: 1px solid #302c3b; }
+.arch-layers li > * { display: flex; align-items: baseline; gap: 12px; width: 100%; text-align: left; padding: clamp(9px, 1.6vh, 18px) 4px; }
+.arch-layers button { cursor: pointer; transition: background-color .2s; }
+.arch-layers button:hover, .arch-layers button[aria-pressed=true] { background: #aaa0df0e; }
+.arch-layers button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.arch-number { font: 11px ui-monospace, Consolas, monospace; color: var(--accent); }
+.arch-layer-body { flex: 1; }
+.arch-layer-body strong { display: block; font-weight: 650; letter-spacing: -.025em; font-size: clamp(16px, 1.4vw, 23px); }
+.arch-skills, .arch-tools > div { display: flex; flex-wrap: wrap; gap: 5px 10px; }
+.arch-skills { margin-top: 5px; opacity: var(--logo-visibility,1); }
+.arch-skill { color: #c8c6d6; font-size: clamp(11px, .88vw, 14px); line-height: 1.55; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.arch-skill img { object-fit: contain; filter: saturate(.8); }
+.arch-skill img[data-mono=true] { filter: invert(.88); }
+.arch-light { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); align-self: center; opacity: .6; }
+[aria-pressed=true] .arch-light { opacity: 1; box-shadow: 0 0 10px var(--accent); }
+.arch-figure { min-width: 0; height: min(100%, 810px); display: flex; flex-direction: column; justify-content: center; }
+.arch-stage { position: relative; min-height: 0; flex: 1; }
+.arch-canvas { position: absolute; inset: 0 -2vw; mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent), linear-gradient(to bottom, transparent, black 8%, black 96%, transparent); mask-composite: intersect; }
+.arch-canvas canvas { display: block; width: 100%; height: 100%; }
+.arch-tools { padding: 12px 0 0; border-top: 1px solid #373240; display: flex; gap: 10px 20px; align-items: baseline; flex-wrap: wrap; margin: 0 3%; opacity: var(--tools-visibility,1); }
+.arch-tools h3 { letter-spacing: .1em; display: flex; align-items: center; gap: 7px; }
+.arch-tools > div { gap: 6px 14px; }
+.arch-module-panel { position: absolute; inset: 0; display: grid; place-content: center; }
+.arch-services { border-left: 1px solid #62517d; padding: 6px 18px; }
+.arch-services ul { display: grid; gap: 8px; margin-top: 14px; }
+.arch-services li { font-weight: 500; color: #d8d5e5; }
+.arch-static { height: auto; }
+.arch-static .arch-layout { height: auto; padding-top: 90px; padding-bottom: 64px; }
+.arch-static .arch-figure { height: auto; }
+.arch-static .arch-module-panel { position: relative; padding: 32px 0; }
+.arch-static .arch-canvas { display: none; }
+@media (max-width: 930px), (max-height: 560px) {
+  .arch-static .arch-layout { display: block; max-width: 680px; padding-inline: clamp(24px, 6vw, 48px); }
+  .arch-static .arch-index h2 { font-size: clamp(46px, 9vw, 64px); }
+  .arch-static .arch-layers li > * { padding: 15px 4px; }
+  .arch-static .arch-skill { font-size: 13px; }
+  .arch-static .arch-module-panel { display: block; }
+  .arch-services ul { grid-template-columns: repeat(2,minmax(0,1fr)); font-size: 14px; }
+  .arch-static .arch-tools { margin: 0; padding-top: 16px; }
+}
+.arch-layers li:nth-child(1) { opacity: var(--layer-0,1); }
+.arch-layers li:nth-child(2) { opacity: var(--layer-1,1); }
+.arch-layers li:nth-child(3) { opacity: var(--layer-2,1); }
+.arch-layers li:nth-child(4) { opacity: var(--layer-3,1); }

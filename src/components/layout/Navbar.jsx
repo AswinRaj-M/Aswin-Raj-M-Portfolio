@@ -22,19 +22,24 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       const sections = navLinks.map(link => link.href.substring(1));
-      const scrollPosition = window.scrollY + 200;
+      const threshold = 100;
 
       for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section && section.offsetTop <= scrollPosition) {
+        const section = document.querySelector(`[data-nav-start="${sections[i]}"]`) || document.getElementById(sections[i]);
+        if (section && section.getBoundingClientRect().top <= threshold) {
           setActiveSection(sections[i]);
           break;
         }
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   return (
@@ -65,6 +70,7 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
+                aria-current={isActive ? 'location' : undefined}
                 className={`relative px-4 py-1.5 text-xs font-semibold tracking-wide transition-colors duration-200 rounded-full select-none ${
                   isActive ? 'text-[#F5F3FF]' : 'text-[#9CA3AF] hover:text-[#F5F3FF]'
                 }`}
@@ -118,6 +124,7 @@ export default function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
+                aria-current={isActive ? 'location' : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
                     isActive

@@ -1,4 +1,9 @@
+const contactEmail = "aswiinrajm@gmail.com";
+const inquirySubject = encodeURIComponent("Portfolio Inquiry");
+
 export const personalData = {
+  email: contactEmail,
+  gmailComposeUrl: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${inquirySubject}`,
   name: "Aswin Raj M",
   logo: "ASWIN RAJ M.",
   title: "MERN Stack Developer",
@@ -24,6 +29,6 @@ export const personalData = {
     github: "https://github.com/AswinRaj-M",
     linkedin: "https://www.linkedin.com/in/aswin-raj-m-894068323/",
     instagram: "https://www.instagram.com/laaaluhhh",
-    email: "mailto:aswinlalu645@gmail.com"
+    email: `mailto:${contactEmail}?subject=${inquirySubject}`
   }
 };

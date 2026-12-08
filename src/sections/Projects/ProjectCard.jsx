@@ -1,110 +1,119 @@
-import React from 'react';
-import { ExternalLink, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { ArrowUpRight, Check, Code2, LockKeyhole } from 'lucide-react';
 import { GithubIcon } from '../../components/common/Icons';
+import { logoFor } from '../../components/skills/architectureData';
 
 export default function ProjectCard({ project, index = 0 }) {
+  const cardRef = useRef(null);
+  useEffect(() => {
+    const card = cardRef.current;
+    const preference = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    let frame = 0, previous = 0;
+    const target = { x: 0, y: 0, light: 0 };
+    const current = { ...target };
+    function animate(now) {
+      const dt = previous ? Math.min((now - previous) / 1000, .05) : 1 / 60;
+      previous = now;
+      const blend = 1 - Math.exp(-13 * dt);
+      let moving = false;
+      for (const key of Object.keys(target)) {
+        current[key] += (target[key] - current[key]) * blend;
+        moving ||= Math.abs(current[key] - target[key]) > .001;
+      }
+      card.style.setProperty('--tilt-x', `${current.x}deg`);
+      card.style.setProperty('--tilt-y', `${current.y}deg`);
+      card.style.setProperty('--spot-opacity', current.light);
+      frame = moving ? requestAnimationFrame(animate) : 0;
+      if (!moving) previous = 0;
+    }
+    function wake() {
+      if (!frame) frame = requestAnimationFrame(animate);
+    }
+    function move(event) {
+      if (!preference.matches || event.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      target.x = (y - .5) * -4;
+      target.y = (x - .5) * 5;
+      target.light = 1;
+      card.style.setProperty('--spot-x', `${x * 100}%`);
+      card.style.setProperty('--spot-y', `${y * 100}%`);
+      wake();
+    }
+    function reset() {
+      target.x = 0;
+      target.y = 0;
+      target.light = 0;
+      wake();
+    }
+    function preferenceChanged() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previous = 0;
+      Object.assign(target, { x: 0, y: 0, light: 0 });
+      Object.assign(current, target);
+      card.style.removeProperty('--tilt-x');
+      card.style.removeProperty('--tilt-y');
+      card.style.removeProperty('--spot-opacity');
+    }
+    card.addEventListener('pointermove', move);
+    card.addEventListener('pointerleave', reset);
+    card.addEventListener('pointercancel', reset);
+    preference.addEventListener('change', preferenceChanged);
+    return () => {
+      cancelAnimationFrame(frame);
+      card.removeEventListener('pointermove', move);
+      card.removeEventListener('pointerleave', reset);
+      card.removeEventListener('pointercancel', reset);
+      preference.removeEventListener('change', preferenceChanged);
+    };
+  }, []);
+
   return (
-    <div
-      className="group relative w-[84vw] max-w-[320px] sm:w-[290px] md:w-[320px] shrink-0 bg-[#12121B]/95 rounded-xl border border-[#252535] hover:border-[#8B5CF6]/70 transition-all duration-300 overflow-hidden shadow-[0_10px_25px_rgba(0,0,0,0.6)] hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] flex flex-col justify-between select-none"
-    >
-      {/* Project Image Preview Container */}
-      <div className="relative aspect-[16/7.5] w-full overflow-hidden bg-[#08080D]">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#12121B] via-[#12121B]/20 to-transparent" />
-        
-        {/* Project Number & Category Badge */}
-        <div className="absolute top-2 left-2 flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#08080D]/90 border border-[#8B5CF6]/40 text-[9.5px] font-bold text-[#A78BFA] backdrop-blur-md shadow-md max-w-[85%] overflow-hidden">
-          <span className="shrink-0">0{index + 1}</span>
-          <span className="text-[#252535] shrink-0">|</span>
-          <span className="uppercase text-[8px] tracking-wider truncate">{project.category}</span>
-        </div>
-      </div>
-
-      {/* Card Content Body */}
-      <div className="p-3 sm:p-3.5 flex flex-col flex-grow justify-between">
-        <div>
-          {/* Header & Live Icon */}
-          <div className="flex items-start justify-between mb-1">
-            <h3 className="text-sm sm:text-base font-extrabold text-[#F5F3FF] group-hover:text-[#A78BFA] transition-colors leading-snug line-clamp-2">
-              {project.title}
-            </h3>
-            <a
-              href={project.liveDemo || project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1 rounded-full bg-[#10101A] border border-[#252535] text-[#9CA3AF] group-hover:text-[#F5F3FF] group-hover:border-[#8B5CF6]/50 transition-all shrink-0 ml-1"
-              aria-label={project.liveDemo ? "View live demo" : "View source on GitHub"}
-            >
-              <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+    <article ref={cardRef} className="project-card" aria-labelledby={`title-${project.id}`}>
+      <div className="project-preview">
+        <div className="project-browser">
+          <div className="project-browser-bar" aria-hidden="true">
+            <span className="browser-controls"><i /><i /><i /></span>
+            <span className="browser-location"><LockKeyhole size={9} />{project.previewLabel}</span>
+            <Code2 size={12} />
           </div>
-
-          {/* Description */}
-          <p className="text-[#9CA3AF] text-[10.5px] leading-relaxed mb-2 line-clamp-2">
-            {project.description}
-          </p>
-
-          {/* Feature Highlights Bullet Points */}
-          {project.highlights && (
-            <div className="space-y-0.5 mb-2">
-              {project.highlights.slice(0, 2).map((highlight, hIdx) => (
-                <div key={hIdx} className="flex items-center gap-1 text-[9.5px] text-[#F5F3FF]/90 font-medium">
-                  <CheckCircle2 size={10} className="text-[#8B5CF6] shrink-0" />
-                  <span className="truncate">{highlight}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div>
-          {/* Technology Stack Tags */}
-          <div className="flex flex-wrap gap-1 mb-2">
-            {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="px-1.5 py-0.5 rounded bg-[#08080D] border border-[#252535] text-[#A78BFA] text-[8.5px] font-semibold"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex items-center gap-1.5 pt-2 border-t border-[#252535]">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1 py-1 px-2 rounded-lg bg-[#08080D] border border-[#252535] text-[9.5px] font-semibold text-[#F5F3FF] hover:border-[#8B5CF6]/50 hover:bg-[#8B5CF6]/10 transition-all"
-            >
-              <GithubIcon size={12} />
-              <span>Source</span>
-            </a>
-            {project.liveDemo ? (
-              <a
-                href={project.liveDemo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-1 py-1 px-2 rounded-lg bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-[9.5px] font-semibold text-[#F5F3FF] hover:bg-[#8B5CF6] transition-all shadow-[0_0_8px_rgba(139,92,246,0.2)]"
-              >
-                <ExternalLink size={12} />
-                <span>Live Demo</span>
-              </a>
-            ) : (
-              <span className="flex-1 inline-flex items-center justify-center gap-1 py-1 px-2 rounded-lg bg-[#10101A] border border-[#252535] text-[9.5px] font-semibold text-[#9CA3AF] opacity-80 cursor-default">
-                <ExternalLink size={12} />
-                <span>Hosting Soon</span>
-              </span>
-            )}
+          <div className="project-screen">
+            <img src={project.image} alt={project.imageAlt} width="2160" height="1440" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
-    </div>
+      <div className="project-details">
+        <div className="project-meta">
+          <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+          <span>{project.category}</span>
+        </div>
+        <h3 id={`title-${project.id}`}>{project.title}</h3>
+        <p className="project-description">{project.description}</p>
+        <ul className="project-highlights">
+          {project.highlights?.map(text => <li key={text}><Check size={13} aria-hidden="true" /><span>{text}</span></li>)}
+        </ul>
+        <ul className="project-technologies" aria-label="Technologies used">
+          {project.techStack.map(tech => {
+            const name = ({ Express: 'Express.js', 'Socket.io': 'Socket.IO' })[tech] || tech;
+            return <li key={tech}>
+              <img src={logoFor(name)} alt="" width="14" height="14" className={['Express.js', 'Socket.IO'].includes(name) ? 'project-icon-mono' : ''} />
+              {tech}
+            </li>;
+          })}
+        </ul>
+        <div className="project-actions">
+          <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-source" aria-label={`View ${project.title} source on GitHub`}>
+            <GithubIcon size={16} /><span>Source code</span><ArrowUpRight size={15} />
+          </a>
+          {project.liveDemo ? (
+            <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="project-live" aria-label={project.liveDemoLabel || `Open ${project.title} live demo`}>
+              <span>{project.liveDemoLabel || 'Live demo'}</span><ArrowUpRight size={17} />
+            </a>
+          ) : <span className="project-coming">Hosting soon</span>}
+        </div>
+      </div>
+    </article>
   );
 }

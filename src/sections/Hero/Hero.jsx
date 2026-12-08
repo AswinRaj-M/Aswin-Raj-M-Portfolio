@@ -137,7 +137,7 @@ export default function Hero() {
         className="relative z-10 flex flex-col items-center justify-center mt-12 cursor-pointer group"
       >
         <a
-          href="#about"
+          href="#skills"
           className="flex flex-col items-center gap-2 text-xs font-medium tracking-widest text-[#9CA3AF] group-hover:text-[#A78BFA] transition-colors"
         >
           <span>SCROLL TO EXPLORE</span>
